@@ -8,10 +8,21 @@ function resolve(str: string) {
   return path.resolve(__dirname, str);
 }
 
+const ReactCompilerConfig = {
+  sources: (filename: string) => {
+    return filename.indexOf("src/components") !== -1;
+  },
+  target: "18",
+};
+
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
-    react(),
+    react({
+      babel: {
+        plugins: [["babel-plugin-react-compiler", ReactCompilerConfig]],
+      },
+    }),
     dts({
       // 打包到一个index.d.ts文件中
       // rollupTypes: true,
